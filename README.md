@@ -126,14 +126,14 @@ Before evaluation, ensure that the checkpoint information in the corresponding c
 
 ```bash
 # Evaluate on the Vaihingen dataset
-python GeoSeg/vaihingen_test.py \
+python GeoSeg/test.py \
     -c GeoSeg/config/vaihingen/pdssnet.py \
     -o fig_results/vaihingen/pdssnet \
     -t d4 \
     --rgb
 
 # Evaluate on the Potsdam dataset
-python GeoSeg/potsdam_test.py \
+python GeoSeg/test.py \
     -c GeoSeg/config/potsdam/pdssnet.py \
     -o fig_results/potsdam/pdssnet \
     -t d4 \
