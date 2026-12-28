@@ -32,7 +32,7 @@ state-of-the-art methods
 
 ## 🏗️ Architecture
 <p align="center">
-  <img src="Framework.png" alt="PAFCNet Framework" width="100%">
+  <img src="Framework.png" alt="PDSSNet Framework" width="100%">
 </p>
 
 ## 📁 Project Structure
