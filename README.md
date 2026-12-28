@@ -39,39 +39,29 @@ state-of-the-art methods
 The repository is organized as follows:
 
 ```text
-PDSSNet-main/ [Remote Sensing Segmentation Framework]
-├── data/                       # dataset
-│   ├── LoveDA/                 
-│   ├── potsdam/                
-│   └── vaihingen/              
-│
-├── fig_results/                # Experimental results and visualization
-│   ├── loveda/                 
-│   ├── potsdam/                
-│   └── vaihingen/              
-│
-├── GeoSeg/                     # Main source code package
+PDSSNet/
+├── data/                       # Datasets (to be prepared)
+│   ├── potsdam/
+│   └── vaihingen/
+├── GeoSeg/
 │   ├── config/                 # Configuration files
-│   └── geoseg/                 
-│       ├── datasets/           # Data loading and preprocessing modules
-│       ├── losses/             # Loss function implementations
-│       └── models/             # Model architectures and components
-│   ├── tools/                  # Execution scripts        
-│   ├── train.py                # Main training script
-│   └── test.py                 # Vaihingen evaluation script
-│
-├── lightning_logs/             # PyTorch Lightning training logs
-│   ├── loveda/                 
-│   ├── potsdam/                
-│   └── vaihingen/              
-│
+│   │   ├── potsdam/
+│   │   │   └── pdssnet.py
+│   │   └── vaihingen/
+│   │       └── pdssnet.py
+│   ├── geoseg/
+│   │   ├── datasets/           # Dataset loading and transformations
+│   │   ├── losses/             # Loss functions
+│   │   └── models/             # Model implementations
+│   ├── tools/                  # Utility functions
+│   ├── train.py                # Training script
+│   └── test.py                 # Evaluation script
+├── fig_results/                # Generated prediction results
+├── lightning_logs/             # Generated training logs
 ├── model_weights/              # Trained model checkpoints
-│   ├── loveda/                 
-│   ├── potsdam/                
-│   └── vaihingen/              
-│
-├── README.md                   
-└── requirements.txt            # Python environment dependencies
+├── Framework.png
+├── README.md
+└── requirements.txt
 ```
 ---
 
