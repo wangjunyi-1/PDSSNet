@@ -158,7 +158,6 @@ python GeoSeg/test.py \
 The `-t d4` option enables test-time augmentation, while `--rgb` saves colorized segmentation results.
 
 
-
 ## 📝 Citing PDSSNet
 
 If you find PDSSNet useful in your research, please cite our [paper](https://ieeexplore.ieee.org/document/11206537):
@@ -174,3 +173,7 @@ If you find PDSSNet useful in your research, please cite our [paper](https://iee
   doi={10.1109/TGRS.2025.3622574}
 }
 ```
+## 🙏 Acknowledgements
+
+This project is built upon [GeoSeg](https://github.com/WangLibo1995/GeoSeg). We sincerely thank the authors and contributors for their excellent work and for making their code publicly available.
+
