@@ -56,11 +56,9 @@ PDSSNet-main/ [Remote Sensing Segmentation Framework]
 │       ├── datasets/           # Data loading and preprocessing modules
 │       ├── losses/             # Loss function implementations
 │       └── models/             # Model architectures and components
-│   ├── tools/                  # Execution scripts
-│   ├── loveda_test.py          
-│   ├── potsdam_test.py         
-│   ├── train_supervision.py    # Main training script
-│   └── vaihingen_test.py       # Vaihingen evaluation script
+│   ├── tools/                  # Execution scripts        
+│   ├── train.py                # Main training script
+│   └── test.py                 # Vaihingen evaluation script
 │
 ├── lightning_logs/             # PyTorch Lightning training logs
 │   ├── loveda/                 
@@ -112,11 +110,11 @@ Dataset-specific configurations are provided under `GeoSeg/config/`.
 
 ```bash
 # Train on the Vaihingen dataset
-python GeoSeg/train_supervision.py \
+python GeoSeg/train.py \
     -c GeoSeg/config/vaihingen/pdssnet.py
 
 # Train on the Potsdam dataset
-python GeoSeg/train_supervision.py \
+python GeoSeg/train.py \
     -c GeoSeg/config/potsdam/pdssnet.py
 ```
 
