@@ -95,11 +95,11 @@ cd PDSSNet
 
 # Create and activate the environment
 conda create -n pdssnet python=3.8 -y
-conda activate PDSSNet
+conda activate pdssnet
 
 # Install the required packages
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install pip==24.0
+python -m pip install -r requirements.txt
 ```
 
 ## 🚀 Training and Evaluation
