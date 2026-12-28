@@ -36,14 +36,16 @@ state-of-the-art methods
 </p>
 
 ## 📁 Project Structure
-The repository is organized as follows:
+
+The recommended project structure for training and evaluation is as follows:
 
 ```text
 PDSSNet/
-├── data/                       # Datasets (to be prepared)
+├── data/                       # Datasets
 │   ├── potsdam/
 │   └── vaihingen/
-├── GeoSeg/
+│
+├── GeoSeg/                     # Main source code
 │   ├── config/                 # Configuration files
 │   │   ├── potsdam/
 │   │   │   └── pdssnet.py
@@ -52,12 +54,13 @@ PDSSNet/
 │   ├── geoseg/
 │   │   ├── datasets/           # Dataset loading and transformations
 │   │   ├── losses/             # Loss functions
-│   │   └── models/             # Model implementations
+│   │   └── models/             # Model architectures
 │   ├── tools/                  # Utility functions
 │   ├── train.py                # Training script
 │   └── test.py                 # Evaluation script
-├── fig_results/                # Generated prediction results
-├── lightning_logs/             # Generated training logs
+│
+├── fig_results/                # Prediction results
+├── lightning_logs/             # Training logs
 ├── model_weights/              # Trained model checkpoints
 ├── Framework.png
 ├── README.md
@@ -67,12 +70,34 @@ PDSSNet/
 
 ## 📥 Datasets and Data Preparation
 
-We conduct experiments on the **ISPRS Vaihingen** and **ISPRS Potsdam** datasets. The original datasets can be downloaded from their official websites:
+We conduct experiments on the ISPRS Vaihingen and ISPRS Potsdam datasets. The original datasets can be downloaded from their official websites:
 
 - [ISPRS Vaihingen](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-vaihingen.aspx)
 - [ISPRS Potsdam](https://www.isprs.org/resources/datasets/benchmarks/UrbanSemLab/2d-sem-label-potsdam.aspx)
 
-We prepare and organize both datasets following [GeoSeg](https://github.com/WangLibo1995/GeoSeg). Dataset paths and experimental settings are specified in `GeoSeg/config/`, while data loading and transformations are implemented in `GeoSeg/tools/`.
+Please follow [GeoSeg](https://github.com/WangLibo1995/GeoSeg) for dataset preprocessing and organize the processed datasets as follows:
+
+```text
+data/
+├── vaihingen/
+│   ├── train/
+│   │   ├── images_1024/
+│   │   └── masks_1024/
+│   └── test/
+│       ├── images_1024/
+│       └── masks_1024/
+└── potsdam/
+    ├── train/
+    │   ├── images_1024/
+    │   └── masks_1024/
+    └── test/
+        ├── images_1024/
+        └── masks_1024/
+```
+
+Images should be stored in `.tif` format and segmentation masks in `.png` format with class-index labels.
+
+Dataset paths and experimental settings are specified in `GeoSeg/config/`, while data loading and transformations are implemented in `GeoSeg/geoseg/datasets/`.
 
 ## 🛠️ Installation
 
@@ -98,6 +123,8 @@ Dataset-specific configurations are provided under `GeoSeg/config/`.
 
 ### Training
 
+PDSSNet uses an ImageNet-pretrained ConvNeXt-Tiny backbone. The pretrained weights are loaded through `timm`.
+
 ```bash
 # Train on the Vaihingen dataset
 python GeoSeg/train.py \
@@ -110,7 +137,7 @@ python GeoSeg/train.py \
 
 ### Evaluation
 
-Before evaluation, ensure that the checkpoint information in the corresponding configuration file is correctly specified.
+Before evaluation, ensure that `weights_path` and `test_weights_name` in the corresponding configuration file point to the desired checkpoint.
 
 ```bash
 # Evaluate on the Vaihingen dataset
@@ -129,6 +156,8 @@ python GeoSeg/test.py \
 ```
 
 The `-t d4` option enables test-time augmentation, while `--rgb` saves colorized segmentation results.
+
+
 
 ## 📝 Citing PDSSNet
 
